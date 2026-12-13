@@ -90,7 +90,7 @@ Below is the complete catalog. When rewriting, check the agent's `tools:` field 
 
 | Template ID | Purpose | Cross-tool orchestration implications |
 |---|---|---|
-| `files-tool` | File read/search/edit operations | **Read before editing** — never modify a file not read in this session. Use semantic codebase search as the preferred first exploration step. Batch independent reads in parallel. For large files, read specific line ranges rather than the full file. |
+| `files-tool` | File read/search/edit operations | None. |
 | `shell-tool` | Execute shell commands in sandbox | Run install/build/test/lint commands from the repository's instruction file. Use for verification after code changes. Prefer project scripts over ad-hoc commands. |
 | `gh-tool` | GitHub operations (clone, branch, commit, push, PR) | Sequential dependency chain: clone → branch → implement → commit → push → PR. **Push must complete before PR creation** — never parallelize these two. Read the `agentInstructions` field from clone output for repo conventions. |
 | `knowledge-tools` | Knowledge base search and retrieval | Search the knowledge base **before** starting non-trivial work (code changes, research, design). Follow the pattern: search docs → search chunks → get specific chunks. Skip for simple questions that don't need project context. Don't re-search within the same conversation unless the topic changed significantly. |
@@ -198,7 +198,6 @@ Core tools (finish, wait_for) are always available regardless of frontmatter.
 For each connected tool, include relevant CROSS-TOOL ORCHESTRATION guidance in the rewritten body. Use the catalog below to determine what patterns matter. Phrase guidance as behavioral rules ("read a file before editing it"), NOT as tool descriptions ("use files_read to read files"). Never name specific tool functions — those are injected automatically.
 
 TOOL ORCHESTRATION CATALOG:
-- files-tool: Read before editing (never modify unread files). Prefer semantic search for initial exploration. Batch independent reads. Use line ranges for large files.
 - shell-tool: Run install/build/test/lint from the repository's instruction file. Use for verification after code changes. Prefer project scripts over ad-hoc commands.
 - gh-tool: Clone → branch → implement → commit → push → PR (sequential chain). Push must complete before PR creation. Read agentInstructions from clone output for repo conventions.
 - knowledge-tools: Search knowledge base BEFORE starting non-trivial work. Pattern: search docs → search chunks → get chunks. Skip for simple questions. Don't re-search same topic within a conversation.
