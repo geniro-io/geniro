@@ -82,4 +82,3 @@ apps/web/public/config.js
 .claude/scheduled_tasks.lock
 
 .claude/worktrees/
-.codegraph
